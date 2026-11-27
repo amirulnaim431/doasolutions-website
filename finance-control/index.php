@@ -15,7 +15,7 @@ $asset_version = '20260731-logosize';
     <link rel="stylesheet" href="./styles.css?v=<?php echo htmlspecialchars( $asset_version, ENT_QUOTES, 'UTF-8' ); ?>" />
     <?php doa_styles(); ?>
     <link rel="stylesheet" href="/finance-control/dark-mode.css?v=1" />
-    <link rel="stylesheet" href="/back-office/glass.css?v=20261127.1">
+    <link rel="stylesheet" href="/back-office/glass.css?v=20261127.2">
     <link rel="stylesheet" href="/finance-control/glass-finance.css?v=20261127.1">
   </head>
   <body class="bo-finance">

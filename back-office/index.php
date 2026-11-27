@@ -52,7 +52,7 @@ $page = $operations ? 'operations' : 'dashboard';
     <link rel="stylesheet" href="/back-office/login-space.css?v=1">
     <script src="/back-office/login-space.js?v=1" defer></script>
   <?php endif; ?>
-  <link rel="stylesheet" href="/back-office/glass.css?v=20261127.1">
+  <link rel="stylesheet" href="/back-office/glass.css?v=20261127.2">
   <?php if (!$user) : ?><link rel="stylesheet" href="/back-office/glass-login.css?v=20261127.1"><?php endif; ?>
 </head>
 <body class="bo-page" data-page="<?= doa_e($page) ?>" data-user="<?= doa_e($user['username'] ?? '') ?>">
@@ -171,6 +171,7 @@ $page = $operations ? 'operations' : 'dashboard';
           </div>
           <section class="bo-panel bo-chat">
             <header>
+              <h2>Team chat</h2>
               <div class="bo-communication-switch" role="group" aria-label="Communication feeds">
                 <button type="button" data-bo-feed="team" aria-pressed="true" aria-controls="bo-messages bo-chat-composer">Team Chat</button>
                 <button type="button" data-bo-feed="updates" aria-pressed="false" aria-controls="bo-updates">Automated Updates</button>
@@ -193,9 +194,9 @@ $page = $operations ? 'operations' : 'dashboard';
         </div>
       <?php else : ?>
         <div class="bo-stats">
-          <article class="bo-panel">Due today <strong id="bo-due">–</strong></article>
-          <article class="bo-panel">In progress <strong id="bo-progress">–</strong></article>
-          <article class="bo-panel">Awaiting payment <strong id="bo-balance">–</strong></article>
+          <article class="bo-panel"><span class="bo-stat-icon"><?= doa_icon('tasks') ?></span><div>Due today <strong id="bo-due">–</strong></div></article>
+          <article class="bo-panel"><span class="bo-stat-icon"><?= doa_icon('tasks') ?></span><div>In progress <strong id="bo-progress">–</strong></div></article>
+          <article class="bo-panel"><span class="bo-stat-icon"><?= doa_icon('finance') ?></span><div>Awaiting payment <strong id="bo-balance">–</strong></div></article>
         </div>
         <div class="bo-dashboard">
           <section class="bo-panel"><h2>Upcoming tasks</h2><div id="bo-upcoming" class="bo-list"></div></section>
