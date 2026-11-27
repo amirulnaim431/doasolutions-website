@@ -67,10 +67,6 @@
       remember(key,next);
       updateLabels();
     };
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      apply();
-      return;
-    }
     const rect = button.getBoundingClientRect();
     const x = rect.left + rect.width / 2;
     const y = rect.top + rect.height / 2;
