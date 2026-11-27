@@ -164,8 +164,8 @@ function doa_presence(PDO $db, string $user, string $session): array {
 }
 
 function doa_styles(): void {
-    echo '<script src="/back-office/theme.js?v=1"></script>';
-    echo '<link rel="stylesheet" href="/back-office/style.css?v=20261114.4">';
+    echo '<script src="/back-office/theme.js?v=5"></script>';
+    echo '<link rel="stylesheet" href="/back-office/style.css?v=20261114.6">';
 }
 
 function doa_theme_toggle(): void {

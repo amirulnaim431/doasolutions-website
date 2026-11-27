@@ -1,0 +1,138 @@
+/* Sylva glass treatment for DOA Finance. The invoice sheet remains printable paper. */
+.bo-finance {
+  --fin-ink: var(--bo-ink, #10251d);
+  --fin-muted: var(--bo-muted, #52695e);
+  --fin-line: var(--bo-glass-rim, rgba(255, 255, 255, .62));
+  --fin-edge: var(--bo-line, rgba(36, 104, 69, .18));
+  --fin-glass: var(--bo-glass, rgba(255, 255, 255, .51));
+  --fin-glass-strong: var(--bo-glass, rgba(255, 255, 255, .68));
+  --fin-field: var(--bo-field, rgba(255, 255, 255, .7));
+  --fin-row: rgba(255, 255, 255, .49);
+  --fin-shadow: var(--bo-shadow, 0 17px 42px rgba(24, 83, 49, .11));
+  --fin-accent: var(--bo-green, #006842);
+  --fin-on-accent: var(--bo-accent-ink, #fff);
+  color: var(--fin-ink);
+  --ink: var(--fin-ink);
+  --muted: var(--fin-muted);
+  --doc-ink: var(--fin-ink);
+  --doc-muted: var(--fin-muted);
+  --doc-green-dark: var(--fin-accent);
+  --green-dark: var(--fin-accent);
+}
+
+.bo-finance .content,
+.bo-finance .doc-main { min-width: 0; }
+
+.bo-finance :is(.topbar, .metric-card, .panel, .placeholder-panel, .doc-topbar, .sales-tabs, .doc-panel, .doc-preview-panel, .doc-dialog) {
+  border: 1px solid var(--fin-line);
+  background: var(--fin-glass);
+  color: var(--fin-ink);
+  box-shadow: inset 0 1px rgba(255,255,255,.28), var(--fin-shadow);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
+}
+
+.bo-finance :is(.topbar, .doc-topbar, .sales-tabs) { background: var(--fin-glass-strong); }
+.bo-finance :is(.metric-card, .panel, .doc-panel, .doc-preview-panel) { border-radius: 20px; }
+.bo-finance :is(.topbar, .doc-topbar) { border-radius: 22px; }
+.bo-finance :is(.topbar h1, .doc-topbar h2, .panel h2, .doc-panel h3, .doc-panel h4, .metric-card strong) { color: var(--fin-ink); }
+.bo-finance :is(.topbar p:not(.eyebrow), .metric-card span, .metric-card small, .doc-note, .muted, .doc-list button span) { color: var(--fin-muted); }
+.bo-finance :is(.metric-card strong, .amount-in) { color: var(--fin-accent); }
+
+.bo-finance :is(input:not([type=checkbox]):not([type=radio]), select, textarea, .line-total) {
+  border-color: var(--fin-edge);
+  background: var(--fin-field);
+  color: var(--fin-ink);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.bo-finance :is(input, select, textarea)::placeholder { color: var(--fin-muted); opacity: .85; }
+.bo-finance :is(input, select, textarea):focus-visible,
+.bo-finance button:focus-visible,
+.bo-finance a:focus-visible { outline: 2px solid var(--fin-accent); outline-offset: 3px; }
+.bo-finance :is(label, legend, .eyebrow, .doc-kicker) { color: var(--fin-ink); }
+
+.bo-finance :is(.login-form button, .manual-form button, .sample-actions button, .topbar-actions button, .doc-topbar-actions button, .form-actions button, button.primary) {
+  border-radius: 11px;
+}
+.bo-finance :is(.topbar-actions button:not(:last-child), .manual-form button, .sample-actions button:not(:last-child), .doc-topbar-actions button.primary, .form-actions button.primary, button.primary) {
+  background: var(--fin-accent);
+  border-color: var(--fin-accent);
+  color: var(--fin-on-accent);
+}
+.bo-finance :is(.topbar-actions button:last-child, .sample-actions button:last-child, .doc-topbar-actions button:not(.primary), .form-actions button:not(.primary), .preview-actions button, .doc-list button, .directory-grid button, .table-wrap button, .doc-dialog button:not(.primary)) {
+  background: var(--fin-field);
+  border-color: var(--fin-edge);
+  color: var(--fin-ink);
+}
+.bo-finance :is(.file-drop, .explain-box, .doc-list-item, .directory-card, .attention-item, fieldset) {
+  border-color: var(--fin-edge);
+  background: var(--fin-row);
+  color: var(--fin-ink);
+}
+.bo-finance .file-drop { border-style: dashed; }
+.bo-finance :is(.status-badge, .status-pill, .doc-pill, .status) { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.bo-finance :is(.status-badge.neutral, .status-accepted, .status-paid, .status-issued, .status-sent) {
+  background: rgba(25, 163, 94, .15);
+  border-color: rgba(25, 163, 94, .25);
+  color: #075d37;
+}
+
+.bo-finance :is(.table-wrap th, .table-wrap td, .doc-list-item, .mini-document-row) { border-color: var(--fin-edge); }
+.bo-finance .table-wrap th { background: var(--fin-row); color: var(--fin-muted); }
+.bo-finance .table-wrap tbody tr:hover { background: rgba(69, 166, 103, .09); }
+.bo-finance .sales-tabs button { color: var(--fin-muted); }
+.bo-finance .sales-tabs button:is(:hover,.is-active) {
+  background: rgba(0, 104, 66, .15);
+  border-color: rgba(0, 104, 66, .24);
+  color: var(--fin-accent);
+}
+
+/* Paper document: never inherit the surrounding glass or night palette. */
+.bo-finance .a4-document,
+.bo-finance .doc-preview-panel .a4-document {
+  color-scheme: light;
+  background: #fff;
+  color: #111315;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 18px 55px rgba(10, 26, 19, .23);
+}
+.bo-finance .a4-document :is(h1,h2,h3,h4,p,span,dt,dd,td,th) { color: inherit; }
+.bo-finance .a4-document .a4-muted { color: #66736c; }
+.bo-finance .a4-document .a4-items th { background: #f6f8f6; color: #49534e; }
+
+:is(html[data-bo-theme=dark] .bo-finance, .bo-theme-snapshot[data-bo-theme=dark] .bo-finance) {
+  --fin-ink: #eff9f1;
+  --fin-muted: #b7d1c2;
+  --fin-line: var(--bo-glass-rim, rgba(192, 242, 216, .21));
+  --fin-edge: var(--bo-line, rgba(192, 242, 216, .27));
+  --fin-glass: var(--bo-glass, rgba(7, 44, 32, .56));
+  --fin-glass-strong: var(--bo-glass, rgba(5, 39, 29, .69));
+  --fin-field: var(--bo-field, rgba(10, 51, 38, .73));
+  --fin-row: rgba(28, 74, 55, .62);
+  --fin-shadow: var(--bo-shadow, 0 18px 48px rgba(0, 13, 8, .33));
+  --fin-accent: var(--bo-focus, #a4e6bc);
+  --fin-on-accent: var(--bo-accent-ink, #073b24);
+  --doc-soft: var(--fin-row);
+}
+:is(html[data-bo-theme=dark] .bo-finance, .bo-theme-snapshot[data-bo-theme=dark] .bo-finance) :is(.status-badge.neutral, .status-accepted, .status-paid, .status-issued, .status-sent) {
+  background: rgba(76, 193, 119, .2);
+  color: #b5f2c7;
+}
+:is(html[data-bo-theme=dark] .bo-finance, .bo-theme-snapshot[data-bo-theme=dark] .bo-finance) .a4-document {
+  background: #fff;
+  color: #111315;
+}
+
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .bo-finance { --fin-glass: #eef5ef; --fin-glass-strong: #eaf3ec; --fin-field: #fff; --fin-row: #f2f7f2; }
+  :is(html[data-bo-theme=dark] .bo-finance, .bo-theme-snapshot[data-bo-theme=dark] .bo-finance) {
+    --fin-glass: #143427; --fin-glass-strong: #123023; --fin-field: #1a4130; --fin-row: #1b4331;
+  }
+}
+
+@media print {
+  .bo-finance .a4-document { background: #fff !important; color: #111315 !important; box-shadow: none !important; }
+  .bo-finance .a4-document .a4-items th { background: #f6f8f6 !important; color: #49534e !important; }
+}

@@ -1,0 +1,201 @@
+/* Shared atmosphere, with the animated star field kept behind the brand. */
+.bo-login {
+  --login-text:#173128;
+  --login-muted:#2e5145;
+  --login-panel:#f6fcf8ed;
+  --login-panel-solid:#f6fcf8;
+  --login-rim:#7aab9b;
+  --login-field:#fff;
+  --login-field-rim:#6f9a8b;
+  --login-link:#095c43;
+  --login-focus:#126e54;
+  --login-submit:#096747;
+  --login-submit-hover:#075339;
+  --login-toggle-track:#c6dfd5;
+  --login-toggle-knob:#286c55;
+  --login-error:#922f28;
+  display:grid;
+  position:relative;
+  isolation:isolate;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(20px,4vw,64px);
+  padding:clamp(24px,5.5vw,96px);
+  color:var(--login-text);
+  background:
+    radial-gradient(ellipse at 18% 87%,#acd6c8 0,transparent 50%),
+    radial-gradient(ellipse at 73% 6%,#e8f5ee 0,transparent 62%),
+    linear-gradient(145deg,#dcece7,#f7faf6 56%,#cee8df);
+}
+
+:is(html[data-bo-theme=dark] > body,.bo-theme-snapshot[data-bo-theme=dark] > div) .bo-login {
+  --login-text:#eefbf4;
+  --login-muted:#e1f7eb;
+  --login-panel:#0b2c23ed;
+  --login-panel-solid:#0b2c23;
+  --login-rim:#609384;
+  --login-field:#163d32;
+  --login-field-rim:#689488;
+  --login-link:#a3f1cb;
+  --login-focus:#91e2b9;
+  --login-submit:#0b684a;
+  --login-submit-hover:#0b7854;
+  --login-toggle-track:#285045;
+  --login-toggle-knob:#d5e8e0;
+  --login-error:#ffb6aa;
+  background:
+    radial-gradient(ellipse at 80% 87%,#237b61 0,transparent 44%),
+    radial-gradient(ellipse at 38% 79%,#155b46 0,transparent 46%),
+    radial-gradient(ellipse at 68% 0,#123e35 0,transparent 50%),
+    linear-gradient(130deg,#03120d 14%,#07251c 77%,#051811);
+}
+
+.bo-login > .bo-login-brand {
+  position:static;
+  isolation:auto;
+  overflow:visible;
+  padding:clamp(12px,3vw,40px);
+  align-items:center;
+  text-align:center;
+  color:var(--login-text);
+  background:none;
+}
+
+.bo-login .bo-login-space {
+  inset:0 30% 0 0;
+  overflow:hidden;
+  background:none;
+  mask-image:linear-gradient(90deg,#000 72%,transparent);
+}
+
+.bo-login .bo-login-space::after { display:none; }
+.bo-login .bo-login-brand h1,.bo-login .bo-login-brand p { text-shadow:none; }
+.bo-login .bo-login-brand h1 {
+  margin-top:16px;
+  font:750 clamp(30px,4vw,65px)/1.09 Inter,system-ui,sans-serif;
+  letter-spacing:-.035em;
+  text-transform:none;
+  text-wrap:balance;
+}
+.bo-login .bo-login-brand p {
+  max-width:35ch;
+  margin-top:12px;
+  font-size:clamp(14px,1.45vw,18px);
+  line-height:1.5;
+  color:var(--login-muted);
+  text-wrap:balance;
+}
+.bo-login .bo-login-brand img {
+  display:block;
+  width:clamp(80px,10vw,160px);
+  height:auto;
+}
+
+.bo-login > .bo-login-area { padding:0; }
+.bo-login .bo-login-form {
+  width:min(100%,560px);
+  gap:clamp(14px,1.45vw,22px);
+  padding:clamp(22px,4vw,48px);
+  border:1px solid var(--login-rim);
+  border-radius:clamp(20px,2vw,32px);
+  background:var(--login-panel);
+  box-shadow:0 22px 60px #071e1726,inset 0 1px #ffffff38;
+  color:var(--login-text);
+}
+
+/* Blur only the real, single desktop surface; the transition uses the same tint. */
+@supports (backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px)) {
+  @media (min-width:801px) and (prefers-reduced-transparency:no-preference) {
+    body > .bo-login .bo-login-form {
+      -webkit-backdrop-filter:blur(12px);
+      backdrop-filter:blur(12px);
+    }
+  }
+}
+
+.bo-login .bo-login-form h2 {
+  margin:0 0 4px;
+  font:750 clamp(30px,4vw,48px)/1.16 Inter,system-ui,sans-serif;
+  letter-spacing:-.033em;
+}
+.bo-login .bo-login-form label { gap:7px; }
+.bo-login .bo-login-form input:not([type=hidden]) {
+  box-sizing:border-box;
+  width:100%;
+  min-height:50px;
+  border:1px solid var(--login-field-rim);
+  border-radius:11px;
+  background:var(--login-field);
+  color:var(--login-text);
+  font-size:16px;
+  padding:11px 13px;
+}
+.bo-login .bo-login-form :is(a,button,input):focus-visible {
+  outline:2px solid var(--login-focus);
+  outline-offset:3px;
+}
+.bo-login .bo-login-form button.bo-primary {
+  min-height:50px;
+  border:1px solid var(--login-submit);
+  border-radius:11px;
+  background:var(--login-submit);
+  color:#fff;
+  font-size:16px;
+}
+.bo-login .bo-login-form button.bo-primary:hover { background:var(--login-submit-hover); }
+.bo-login .bo-login-form a {
+  justify-self:center;
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  color:var(--login-link);
+  text-underline-offset:3px;
+}
+.bo-login .bo-login-form .bo-error { color:var(--login-error); }
+.bo-login .bo-login-form .bo-theme-toggle {
+  min-height:44px;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:4px 0 4px 8px;
+  border:0;
+  background:none;
+  color:var(--login-text);
+  font-size:13px;
+}
+.bo-login .bo-login-form .bo-theme-toggle::after {
+  content:"";
+  width:36px;
+  height:21px;
+  border:1px solid var(--login-field-rim);
+  border-radius:999px;
+  background:radial-gradient(circle at 25px 9px,var(--login-toggle-knob) 6px,transparent 6.5px) var(--login-toggle-track);
+}
+:is(html[data-bo-theme=dark] > body,.bo-theme-snapshot[data-bo-theme=dark] > div) .bo-login .bo-theme-toggle::after {
+  background:radial-gradient(circle at 9px 9px,var(--login-toggle-knob) 6px,transparent 6.5px) var(--login-toggle-track);
+}
+
+.bo-theme-snapshot .bo-login-space canvas { animation:none; }
+
+@media (max-width:800px) {
+  .bo-login {
+    grid-template-columns:minmax(0,1fr);
+    align-content:center;
+    gap:22px;
+    padding:24px clamp(16px,5vw,30px) max(24px,env(safe-area-inset-bottom));
+  }
+  .bo-login > .bo-login-brand { padding:6px 0; }
+  .bo-login .bo-login-brand img { width:72px; }
+  .bo-login .bo-login-brand h1 { margin-top:10px; }
+  .bo-login .bo-login-brand p { margin-top:8px; }
+  .bo-login .bo-login-space {
+    inset:0 0 auto;
+    height:min(335px,55vh);
+    mask-image:linear-gradient(#000 60%,transparent);
+  }
+  .bo-login .bo-login-form { padding:22px; }
+}
+
+@media (prefers-reduced-transparency:reduce) {
+  .bo-login .bo-login-form { background:var(--login-panel-solid); }
+}

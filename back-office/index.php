@@ -52,6 +52,8 @@ $page = $operations ? 'operations' : 'dashboard';
     <link rel="stylesheet" href="/back-office/login-space.css?v=1">
     <script src="/back-office/login-space.js?v=1" defer></script>
   <?php endif; ?>
+  <link rel="stylesheet" href="/back-office/glass.css?v=20261127.1">
+  <?php if (!$user) : ?><link rel="stylesheet" href="/back-office/glass-login.css?v=20261127.1"><?php endif; ?>
 </head>
 <body class="bo-page" data-page="<?= doa_e($page) ?>" data-user="<?= doa_e($user['username'] ?? '') ?>">
 <?php if (!$user) : ?>

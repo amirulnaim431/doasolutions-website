@@ -1,0 +1,258 @@
+/* Shared DOA glass materials. The wipe uses the same tokens for its outgoing theme. */
+:is(.bo-page, .bo-finance, .bo-theme-snapshot) {
+  --glass-bg: #e6f2eb;
+  --glass-side: #edf6f0;
+  --glass-paper: #f2f8f4;
+  --glass-ink: #10291e;
+  --glass-muted: #3a5648;
+  --glass-line: #a8c1b2;
+  --glass-green: #09603e;
+  --glass-light: #d9eee1;
+  --glass-lime: #c6e8d5;
+  --bo-accent-ink: #075a38;
+  --bo-focus: #08734b;
+  --bo-field: #fbfdfa;
+  --bo-glass: rgba(248, 254, 249, .66);
+  --bo-glass-rim: rgba(255, 255, 255, .9);
+  --bo-shadow: 0 12px 32px -23px #19483155, inset 0 1px 0 #fff8;
+  --bo-wallpaper:
+    radial-gradient(ellipse at 19% 91%, #78b99488 0, transparent 52%),
+    radial-gradient(ellipse at 78% 12%, #8dc8a794 0, transparent 53%),
+    radial-gradient(ellipse at 50% 48%, #fbfff9 13%, transparent 67%),
+    #dfefe5;
+}
+:is(html[data-bo-theme="dark"] > body, .bo-theme-snapshot[data-bo-theme="dark"], .bo-theme-snapshot[data-bo-theme="dark"] > div) {
+  --glass-bg: #0a1d16;
+  --glass-side: #122c21;
+  --glass-paper: #163026;
+  --glass-ink: #eff8f1;
+  --glass-muted: #b7ccbe;
+  --glass-line: #527362;
+  --glass-green: #16704c;
+  --glass-light: #234839;
+  --glass-lime: #a5e7be;
+  --bo-accent-ink: #b3efd0;
+  --bo-focus: #a5e7be;
+  --bo-field: #11271e;
+  --bo-glass: rgba(17, 42, 32, .77);
+  --bo-glass-rim: rgba(172, 228, 198, .25);
+  --bo-shadow: 0 12px 32px -23px #000a, inset 0 1px 0 #d8ffed11;
+  --bo-wallpaper:
+    radial-gradient(ellipse at 9% 79%, #377d5a8a 0, transparent 48%),
+    radial-gradient(ellipse at 76% 6%, #226b4cbb 0, transparent 49%),
+    radial-gradient(ellipse at 54% 45%, #173e2f 0, transparent 61%),
+    #081912;
+}
+:is(.bo-page, .bo-finance, .bo-theme-snapshot),
+:is(html[data-bo-theme] > body, .bo-theme-snapshot[data-bo-theme] > div):is(.bo-page[data-page], .bo-finance) {
+  --bo-bg: var(--glass-bg);
+  --bo-side: var(--glass-side);
+  --bo-paper: var(--glass-paper);
+  --bo-ink: var(--glass-ink);
+  --bo-muted: var(--glass-muted);
+  --bo-line: var(--glass-line);
+  --bo-green: var(--glass-green);
+  --bo-light: var(--glass-light);
+  --bo-lime: var(--glass-lime);
+}
+:is(body.bo-page, body.bo-finance, .bo-theme-snapshot) {
+  isolation: isolate;
+  background: var(--bo-bg);
+}
+:is(body.bo-page, body.bo-finance, .bo-theme-snapshot)::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background: var(--bo-wallpaper);
+  pointer-events: none;
+}
+.bo-theme-snapshot > :is(.bo-page, .bo-finance) { background: transparent; }
+.bo-theme-snapshot :is(.bo-planet, .bo-orbit-track, .bo-orbit-track i) { animation-play-state: paused !important; }
+
+:is(.bo-page, .bo-finance) .bo-sidebar {
+  margin: 14px 0 14px 14px;
+  top: 14px;
+  height: calc(100dvh - 28px);
+  min-height: 0;
+  border: 1px solid var(--bo-glass-rim);
+  border-radius: 18px;
+  background: var(--bo-glass);
+  box-shadow: var(--bo-shadow);
+}
+:is(.bo-page, .bo-finance) .bo-sidebar nav a {
+  border: 1px solid transparent;
+  border-radius: 9px;
+}
+:is(.bo-page, .bo-finance) .bo-sidebar nav a[aria-current] {
+  color: var(--bo-accent-ink);
+  border-color: var(--bo-line);
+  background: var(--bo-light);
+}
+:is(.bo-page, .bo-finance) :focus-visible {
+  outline: 2px solid var(--bo-focus);
+  outline-offset: 2px;
+}
+:is(.bo-page, .bo-finance) .bo-theme-toggle { white-space: nowrap; }
+.bo-page h1 {
+  font: 750 clamp(34px, 4vw, 50px)/1.05 Inter, system-ui, sans-serif;
+  letter-spacing: -.04em;
+}
+.bo-page h2 { font: 720 21px/1.22 Inter, system-ui, sans-serif; letter-spacing: -.025em; }
+.bo-page .bo-top { margin-bottom: 18px; }
+.bo-page .bo-top-actions { gap: 9px 12px; }
+.bo-presence {
+  padding: 4px 8px;
+  border: 1px solid var(--bo-glass-rim);
+  border-radius: 12px;
+  background: var(--bo-glass);
+}
+.bo-page .bo-person { font-weight: 600; }
+.bo-page .bo-panel {
+  border-color: var(--bo-glass-rim);
+  border-radius: 16px;
+  background: var(--bo-glass);
+  box-shadow: var(--bo-shadow);
+}
+.bo-page .bo-stats article { padding: 18px clamp(12px, 2vw, 22px); }
+.bo-stats strong { font: 740 clamp(25px, 3.4vw, 40px)/1.15 Inter, system-ui, sans-serif; }
+.bo-dashboard .bo-list .bo-task { background: transparent; }
+.bo-dashboard .bo-list .bo-task:hover,
+.bo-dashboard .bo-links a:hover { background: var(--bo-light); }
+.bo-page .bo-panel-head [role="status"],
+.bo-page .bo-dashboard .bo-panel-head a { color: var(--bo-accent-ink); }
+.bo-dashboard .bo-panel-head a { font-weight: 650; }
+.bo-page .bo-dialog:not(.bo-message-delete-dialog) {
+  color: var(--bo-ink);
+  background: var(--bo-paper);
+  border-color: var(--bo-line);
+  border-radius: 16px;
+}
+
+/* Use matte reading surfaces inside the glass, including in either wipe theme. */
+:is(html[data-bo-theme] > body, .bo-theme-snapshot[data-bo-theme] > div):is(.bo-page[data-page="operations"]) {
+  --ops-well: var(--bo-paper);
+  --ops-field: var(--bo-field);
+  --ops-message: var(--bo-field);
+  --ops-track: var(--bo-line);
+  --ops-dot: var(--bo-accent-ink);
+  --control-surface: var(--bo-field);
+  --control-edge: var(--bo-line);
+  --control-edge-hover: var(--bo-focus);
+  --control-highlight: var(--bo-glass-rim);
+  --control-primary: var(--bo-green);
+  --control-primary-edge: var(--bo-green);
+  --control-primary-ink: #fff;
+  --control-glint: #d9fff128;
+  --control-active: var(--bo-light);
+}
+:is(html[data-bo-theme] > body, .bo-theme-snapshot[data-bo-theme] > div):is(.bo-page[data-page="operations"]) button.bo-primary {
+  color: #fff;
+}
+:is(.bo-page, .bo-finance) :is(input, textarea)::placeholder {
+  color: var(--bo-muted);
+  opacity: 1;
+}
+.bo-page[data-page="operations"] .bo-content > .bo-orbit-strip {
+  border: 1px solid var(--bo-glass-rim);
+  border-radius: 14px;
+  margin: 0 0 14px;
+  height: clamp(34px, 4vw, 48px);
+  background: var(--bo-wallpaper);
+}
+.bo-page .bo-chat .bo-message p { color: var(--bo-ink); }
+.bo-page .bo-chat #bo-chat-composer { background: var(--bo-field); }
+.bo-page .bo-file-card {
+  background: var(--bo-field);
+  border-color: var(--bo-line);
+  border-radius: 10px;
+}
+.bo-page .bo-file-list { grid-template-columns: 1fr; }
+.bo-page .bo-shared-files :is(.bo-file-list, .bo-trash-list) > .bo-file-card {
+  grid-template-columns: minmax(0, 1.4fr) minmax(6rem, .6fr) auto;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 10px 12px;
+}
+.bo-page .bo-shared-files .bo-file-card small { color: var(--bo-muted); }
+.bo-page #bo-manager-progress { color: var(--bo-accent-ink); }
+.bo-page #bo-file-search { width: min(100%, 30rem); }
+.bo-page #bo-doodle {
+  background-color: #f4fbf5;
+  background-image: linear-gradient(#dfede3 1px, transparent 1px), linear-gradient(90deg, #dfede3 1px, transparent 1px);
+}
+.bo-page .bo-message-delete-dialog {
+  border-color: #91b4a761;
+  background: #10231c;
+}
+.bo-page .bo-black-hole-scene::after { background: linear-gradient(transparent, #10231c); }
+.bo-page .bo-delete-message-actions #bo-cancel-message-delete:focus-visible { outline-color: #a5e7be; }
+
+@media (min-width: 981px) and (prefers-reduced-transparency: no-preference) {
+  @supports (backdrop-filter: blur(8px)) {
+    body.bo-page :is(.bo-panel, .bo-sidebar), body.bo-finance .bo-sidebar {
+      backdrop-filter: blur(12px);
+    }
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :is(.bo-page, .bo-finance, .bo-theme-snapshot) { --bo-glass: var(--bo-paper); }
+}
+@media (max-width: 700px) {
+  :is(.bo-page, .bo-finance) .bo-sidebar {
+    position: static;
+    height: auto;
+    margin: 10px 10px 0;
+    padding: 10px;
+    border-radius: 14px;
+  }
+  :is(.bo-page, .bo-finance) .bo-sidebar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 7px;
+  }
+  :is(.bo-page, .bo-finance) .bo-brand { padding-bottom: 0; border: 0; }
+  :is(.bo-page, .bo-finance) .bo-sidebar nav {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 0;
+    padding-top: 6px;
+    border-top: 1px solid var(--bo-line);
+  }
+  :is(.bo-page, .bo-finance) .bo-sidebar nav a {
+    justify-content: center;
+    line-height: 1.2;
+    text-align: center;
+  }
+  :is(.bo-page, .bo-finance) .bo-account { grid-row: 1; grid-column: 2; margin: 0; padding: 0; border: 0; }
+  :is(.bo-page, .bo-finance) .bo-account .bo-avatar { display: none; }
+  .bo-page .bo-task-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bo-page .bo-task-filters input { grid-column: 1 / -1; }
+  .bo-page .bo-task-filters select { width: 100%; }
+  .bo-page .bo-task-views { flex-wrap: nowrap; }
+  .bo-page .bo-task-views button { white-space: nowrap; }
+  :is(.bo-page, .bo-finance) .bo-sidebar nav a { min-height: 44px; padding: 7px; }
+  .bo-page .bo-top { gap: 9px; }
+  .bo-page .bo-top-actions { row-gap: 8px; }
+  .bo-page .bo-top-actions > button,
+  .bo-page .bo-task-views button { min-height: 44px; }
+  .bo-page .bo-top-actions .bo-presence { order: 3; }
+  .bo-page .bo-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bo-page .bo-stats article:last-child { grid-column: 1 / -1; }
+  .bo-page .bo-stats article { padding: 12px; }
+  .bo-page .bo-shared-files :is(.bo-file-list, .bo-trash-list) > .bo-file-card { grid-template-columns: 1fr; }
+  .bo-page .bo-board.bo-board-dates { max-height: min(68dvh, 36rem); }
+  .bo-page .bo-chat-form input { font-size: 16px; min-height: 44px; }
+  .bo-page .bo-task-views { gap: 5px; }
+  .bo-page .bo-task-views button { padding-inline: 8px; }
+}
+@media (max-width: 360px) {
+  .bo-page .bo-task-views { flex-wrap: wrap; }
+}
+@media print {
+  :is(body.bo-page, body.bo-finance)::before { display: none; }
+  body.bo-finance { background: #fff; }
+}

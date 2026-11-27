@@ -135,12 +135,17 @@
 .bo-login-form .bo-theme-toggle { justify-self:end }
 .bo-finance .bo-theme-toggle { color:var(--bo-ink); background:var(--bo-paper); border:1px solid var(--bo-line); border-radius:7px; padding:9px 12px }
 
-:root::view-transition-old(root),:root::view-transition-new(root) { animation:none; mix-blend-mode:normal }
-:root::view-transition-new(root) { z-index:2 }
-.bo-theme-fade .bo-page,.bo-theme-fade .bo-finance,.bo-theme-fade .bo-panel,.bo-theme-fade .bo-sidebar {
-  transition:background-color .5s,color .5s,border-color .5s;
+.bo-theme-snapshot { position:fixed; inset:0; z-index:2147483647; overflow:hidden; pointer-events:none }
+.bo-theme-wiping {
+  animation:bo-theme-wipe .82s cubic-bezier(.24,.37,.4,1) both;
 }
-[data-bo-theme=dark] .bo-page,[data-bo-theme=dark] .bo-finance {
+@keyframes bo-theme-wipe {
+  from { clip-path:var(--bo-wipe-from) }
+  to { clip-path:var(--bo-wipe-to) }
+}
+.bo-theme-snapshot > div { min-height:100vh; display:flow-root }
+
+:is(html[data-bo-theme=dark] > body, .bo-theme-snapshot[data-bo-theme=dark] > div) {
   color-scheme:dark;
   --bo-bg:#131a17; --bo-side:#19221d; --bo-paper:#202b24; --bo-ink:#eef3e8;
   --bo-muted:#b4c3b7; --bo-line:#4b5a50; --bo-green:#167451; --bo-light:#344d3a;
@@ -148,19 +153,19 @@
   --line:var(--bo-line); --green-dark:#9ad8b0; --doc-ink:var(--bo-ink); --doc-muted:var(--bo-muted);
   --doc-soft:#28362e; --doc-line-strong:var(--bo-line); --doc-green-dark:#9ad8b0;
 }
-[data-bo-theme=dark] .bo-sidebar nav a[aria-current] { color:#e5f3e4 }
-[data-bo-theme=dark] .bo-lane,[data-bo-theme=dark] .bo-task small span:first-child,
-[data-bo-theme=dark] .bo-message p,[data-bo-theme=dark] .bo-chat.is-drop-target { background:#2a3930; border-color:var(--bo-line) }
-[data-bo-theme=dark] .bo-lane:nth-child(2),[data-bo-theme=dark] .bo-message.mine p { background:#304338 }
-[data-bo-theme=dark] .bo-lane:nth-child(3) { background:#354530 }
-[data-bo-theme=dark] .bo-panel-head [role=status],[data-bo-theme=dark] .bo-login-form a { color:#a0d7b6 }
-[data-bo-theme=dark] .bo-error { color:#ffb4a9 }
-[data-bo-theme=dark] .bo-finance :is(.explain-box,.upload-item,.topbar-actions button:last-child,.sample-actions button:last-child,
+:is(html[data-bo-theme=dark] > body, .bo-theme-snapshot[data-bo-theme=dark] > div) .bo-sidebar nav a[aria-current] { color:#e5f3e4 }
+:is(html[data-bo-theme=dark] > body, .bo-theme-snapshot[data-bo-theme=dark] > div) .bo-lane,:is(html[data-bo-theme=dark] > body, .bo-theme-snapshot[data-bo-theme=dark] > div) .bo-task small span:first-child,
+:is(html[data-bo-theme=dark] > body, .bo-theme-snapshot[data-bo-theme=dark] > div) .bo-message p,:is(html[data-bo-theme=dark] > body, .bo-theme-snapshot[data-bo-theme=dark] > div) .bo-chat.is-drop-target { background:#2a3930; border-color:var(--bo-line) }
+:is(html[data-bo-theme=dark] > body, .bo-theme-snapshot[data-bo-theme=dark] > div) .bo-lane:nth-child(2),:is(html[data-bo-theme=dark] > body, .bo-theme-snapshot[data-bo-theme=dark] > div) .bo-message.mine p { background:#304338 }
+:is(html[data-bo-theme=dark] > body, .bo-theme-snapshot[data-bo-theme=dark] > div) .bo-lane:nth-child(3) { background:#354530 }
+:is(html[data-bo-theme=dark] > body, .bo-theme-snapshot[data-bo-theme=dark] > div) .bo-panel-head [role=status],:is(html[data-bo-theme=dark] > body, .bo-theme-snapshot[data-bo-theme=dark] > div) .bo-login-form a { color:#a0d7b6 }
+:is(html[data-bo-theme=dark] > body, .bo-theme-snapshot[data-bo-theme=dark] > div) .bo-error { color:#ffb4a9 }
+:is(html[data-bo-theme=dark] > body, .bo-theme-snapshot[data-bo-theme=dark] > div).bo-finance :is(.explain-box,.upload-item,.topbar-actions button:last-child,.sample-actions button:last-child,
   .table-wrap th,.directory-grid button,.table-wrap button,.doc-dialog button:not(.primary),
   .doc-main input,.doc-main select,.doc-main textarea,.line-row button,.line-total) { background:#28362e; color:var(--bo-ink) }
-[data-bo-theme=dark] .bo-finance .a4-items th { background:#f6f8f6; color:#49534e }
+:is(html[data-bo-theme=dark] > body, .bo-theme-snapshot[data-bo-theme=dark] > div).bo-finance .a4-items th { background:#f6f8f6; color:#49534e }
 /* Keep the drawing surface and printable documents light so existing strokes and invoice colors stay legible. */
-[data-bo-theme=dark] #bo-doodle,[data-bo-theme=dark] .doc-preview { color-scheme:light }
+:is(html[data-bo-theme=dark] > body, .bo-theme-snapshot[data-bo-theme=dark] > div) #bo-doodle,:is(html[data-bo-theme=dark] > body, .bo-theme-snapshot[data-bo-theme=dark] > div) .doc-preview { color-scheme:light }
 .bo-finance #financeSaveStatus { color:var(--bo-muted); font-size:13px }
 [hidden] { display:none!important }
 @media(max-width:1160px) {
