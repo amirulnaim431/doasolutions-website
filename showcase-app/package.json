@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "postbuild": "node scripts/verify-fara-export.cjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

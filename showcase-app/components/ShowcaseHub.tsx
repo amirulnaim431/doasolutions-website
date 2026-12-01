@@ -108,6 +108,16 @@ const projects = [
     tone: 'signal-green',
     preview: 'inventory',
   },
+  {
+    index: '11',
+    name: 'Paper & Vow',
+    href: '/showcase/fara/',
+    sector: 'Wedding invitations / Stationery',
+    statement: 'Personalise a digital invitation, collect sample RSVPs, and review printed stationery proofs.',
+    systems: ['Digital invitations', 'Print proofs', 'Sample RSVP', 'Simulated checkout'],
+    tone: 'signal-green',
+    preview: 'commerce',
+  },
 ];
 
 const reportPhases = ['Syncing inputs', 'Reconciling records', 'Building report', 'Report issued'];
