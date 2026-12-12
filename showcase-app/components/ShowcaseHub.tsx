@@ -386,12 +386,12 @@ export function ShowcaseHub() {
 
       <section className="showcase-hero">
         <div className="showcase-hero__type">
-          <div className="showcase-hero__eyebrow"><p className="showcase-kicker">Selected digital systems / 01-10</p><p>SSM Registration No. 202503146827 (003736059-H)</p></div>
+          <div className="showcase-hero__eyebrow"><p className="showcase-kicker">Selected digital systems / 01-{String(projects.length).padStart(2, '0')}</p><p>SSM Registration No. 202503146827 (003736059-H)</p></div>
           <h1><span>Systems</span><span>you can</span><span><em>enter.</em></span></h1>
         </div>
         <OperationsReport enabled={motionEnabled} />
         <div className="showcase-hero__foot">
-          <p>Ten working concepts. Each one explores a different industry, customer journey and operating model.</p>
+          <p>Explore working concepts across industries, customer journeys and operating models.</p>
           <div className="showcase-hero__controls">
             <button
               className="showcase-motion-toggle"
