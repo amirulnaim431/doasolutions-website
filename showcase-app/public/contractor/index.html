@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-MY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A fictional construction operations demo from DOA Solutions. Explore sites, documents, procurement and payments.">
+  <meta name="theme-color" content="#101820">
+  <title>Forgefield Construction · DOA Solutions Showcase</title>
+  <link rel="stylesheet" href="./forgefield.css">
+  <script type="module" src="./workspace.js"></script>
+</head>
+<body>
+<!--
+THESIS: A construction project is one traceable record from field evidence to procurement and payment.
+OWN-WORLD: Midnight steel, amber site markers, generous matte surfaces, and fictional Malaysian field photography.
+STORY: Open a live sample project, see its exceptions, and trace a partial delivery into the original PO.
+FIRST VIEWPORT: A slim grouped rail, project selector, photographic project masthead, four measured data points, and a decision queue beside site progress.
+FORM: DOA showcase with distinct fictional contractor identity. Full-width field image for the website preview and practical record registers for operations.
+-->
+<a class="skip" href="#main" data-action="skip">Skip to workspace</a>
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Workspace navigation">
+    <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>FORGEFIELD<small>CONSTRUCTION</small></span></a>
+    <nav id="navigation"></nav>
+    <div class="sidebar-foot"><a href="/showcase/">← DOA Solutions Showcase</a><button class="subtle" type="button" data-action="reset">Reset demo data</button></div>
+  </aside>
+  <div id="body">
+    <header class="topbar">
+      <div class="crumb"><button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar" data-action="menu">☰</button><span class="crumb-root">Construction workspace</span><span class="crumb-gap" aria-hidden="true">/</span><strong id="breadcrumb">Project overview</strong></div>
+      <div class="top-actions"><span class="demo-label"><span></span> Interactive demo</span><button type="button" class="button secondary top-website" data-action="nav:website">Website preview ↗</button></div>
+    </header>
+    <main id="main" tabindex="-1"><p class="initial">Opening the fictional contractor workspace…</p></main>
+    <footer class="app-foot"><span>Forgefield is a fictional contractor. Records and transactions are simulated.</span><a href="/showcase/">DOA Solutions Showcase ↗</a></footer>
+  </div>
+</div>
+<div class="menu-shade" data-action="menu" hidden></div>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <form id="dialog-form">
+    <div class="dialog-head"><h2 id="dialog-title"></h2><button type="button" class="icon-button" data-action="close" aria-label="Close dialog">×</button></div>
+    <div id="dialog-content" class="dialog-content"></div>
+    <p id="dialog-error" class="dialog-error" role="alert" hidden></p>
+    <div id="dialog-actions" class="dialog-actions"></div>
+  </form>
+</dialog>
+<p id="toast" class="toast" role="status" aria-live="polite" hidden></p>
+<noscript><style>.initial{display:none}</style><p>Enable JavaScript to explore this interactive demo.</p></noscript>
+</body>
+</html>

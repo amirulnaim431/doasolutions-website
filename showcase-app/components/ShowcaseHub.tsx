@@ -163,6 +163,17 @@ const projects = [
     preview: 'commerce',
     image: '/showcase/images/showcase-cards/fara-invitations.webp',
   },
+  {
+    index: '15',
+    name: 'Forgefield Construction',
+    href: '/showcase/contractor/',
+    sector: 'Construction / Contractor management',
+    statement: 'An interactive contractor workspace for site records, drawing reviews, purchase orders, deliveries and progress claims.',
+    systems: ['Site diary', 'Document control', 'PO / DO matching', 'Claims and payments'],
+    tone: 'signal-green',
+    preview: 'commerce',
+    image: '/showcase/contractor/site.webp',
+  },
 ].reverse();
 
 const reportPhases = ['Syncing inputs', 'Reconciling records', 'Building report', 'Report issued'];
