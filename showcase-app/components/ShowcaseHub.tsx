@@ -118,6 +118,16 @@ const projects = [
     tone: 'signal-green',
     preview: 'commerce',
   },
+  {
+    index: '12',
+    name: 'Forgefield Construction',
+    href: '/showcase/contractor/',
+    sector: 'Construction management',
+    statement: 'Run construction projects from site diaries and document control to purchase orders, delivery orders and finance.',
+    systems: ['Project sites', 'Site diary', 'Document control', 'PO & delivery', 'Finance'],
+    tone: 'signal-amber',
+    preview: 'opsSuite',
+  },
 ];
 
 const reportPhases = ['Syncing inputs', 'Reconciling records', 'Building report', 'Report issued'];
