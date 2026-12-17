@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow">
+<title>SOBR. — Velvet &amp; Prism | DOA Solutions Showcase</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#130609;color:white;font:12px Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+main{display:flex;height:100vh;height:100svh;min-height:500px}
+header{position:absolute;z-index:2;top:0;width:100%;display:flex;justify-content:space-between;padding:2rem 3vw;align-items:center;pointer-events:none}
+header a{pointer-events:auto;padding:10px 0}
+header img{width:110px;filter:invert(1)}
+main a{flex:1;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:end;padding:4vw;transition:flex .8s cubic-bezier(.2,.7,.25,1)}
+main img,main a:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:drift 11s ease-in-out infinite alternate}
+main a:first-child img{object-position:84% center}
+main a:after{content:"";z-index:-1;background:linear-gradient(#17020688,transparent 26%,transparent 48%,#180006f0)}
+main a+a{color:#081936;background:#cee9ef}
+main a+a:after{background:linear-gradient(#e8f7ffc9,transparent 25%,transparent 50%,#dbf3ffed)}
+main a+a img{animation-delay:-6s}
+small{font:11px monospace;letter-spacing:.15em;text-transform:uppercase}
+section{width:100%;animation:enter 1s ease-out}
+h2{font:italic 9vw/.95 'Times New Roman',serif;letter-spacing:-.07em;margin:.12em 0 .22em}
+a+a h2{font:bold 8.6vw/1 Arial;letter-spacing:-.09em;text-transform:uppercase}
+strong{display:flex;align-items:center;justify-content:space-between;border-top:1px solid;padding-top:15px;font-weight:400;letter-spacing:.04em}
+b{font:26px/1 Arial;transition:transform .4s}
+a:hover b{transform:translate(4px,-4px)}
+@keyframes drift{to{transform:scale(1.07)}}
+@keyframes enter{from{opacity:0;transform:translateY(40px)}}
+@media(hover:hover) and (min-width:761px){main a:hover{flex:1.23}}
+@media(max-width:760px){
+main{flex-direction:column;min-height:590px}
+header{padding:12px 6vw}header img{filter:none;width:82px}
+main a{padding:6vw}
+main a:first-child img{object-position:72% center}
+main a+a img{object-position:50% 49%}
+h2,a+a h2{font-size:min(16vw,10vh)}
+small{font-size:9px}
+strong{padding-top:8px}
+}
+</style>
+</head>
+<body>
+<header><a href="../#showcase-projects">← &nbsp; DOA Showcase</a><img src="logo.svg" alt="SOBR."></header>
+<main aria-label="Choose a SOBR. fragrance concept">
+<a href="velvet/"><img src="velvet/hero.jpg" alt=""><section><small>01 &nbsp; / &nbsp; Amber</small><h2>Velvet</h2><strong>Enter Velvet <b>↗</b></strong></section></a>
+<a href="prism/"><img src="prism/hero.jpg" alt=""><section><small>02 &nbsp; / &nbsp; Aquatic</small><h2>Prism</h2><strong>Enter Prism <b>↗</b></strong></section></a>
+</main>
+</body></html>

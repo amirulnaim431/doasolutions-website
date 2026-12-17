@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#edf4f8">
+<title>PRISM — SOBR.</title>
+<link rel="stylesheet" href="prism.css">
+<script defer src="prism.js"></script>
+</head>
+<body>
+<main data-scene="0">
+<header>
+<a href="../" aria-label="SOBR. concepts"><img src="../logo.svg" alt="SOBR."></a>
+<nav aria-label="Prism"><button data-go="0">Overview</button><button data-go="1">Notes</button><button data-go="2">Formats</button></nav>
+<button id="open">Bag (<span id="count">0</span>)</button>
+</header>
+<div class="picture">
+<img src="hero.jpg" alt="SOBR. Prism fragrance in icy blue water">
+<div class="shine"></div>
+</div>
+<section>
+<div class="label"><i></i> Eau de parfum &nbsp; / &nbsp; N° 01</div>
+<h1>PRISM</h1>
+<canvas aria-hidden="true"></canvas>
+<p>Sense of Being Remembered.</p>
+<button class="cta" data-go="1">Explore the scent <span>↓</span></button>
+</section>
+<section inert>
+<div class="label"><i></i> Prism &nbsp; / &nbsp; Aquatic woody</div>
+<h2>The notes</h2>
+<div class="notes">
+<button aria-expanded="true"><small>01 / Top</small>Bergamot<b></b></button>
+<p>A twist of green peel, sharp and bright in the cold air.</p>
+<button aria-expanded="false"><small>02 / Heart</small>Sea salt<b></b></button>
+<p>A fine mist of salt on skin after a morning swim.</p>
+<button aria-expanded="false"><small>03 / Base</small>Driftwood<b></b></button>
+<p>Pale wood drying in the sun leaves a soft, warm trail.</p>
+</div>
+<button class="cta" data-go="2">Choose a size <span>↓</span></button>
+</section>
+<section inert>
+<div class="label"><i></i> N° 01 &nbsp; / &nbsp; Eau de parfum</div>
+<h2>Prism</h2>
+<p>Bergamot, sea salt and driftwood.</p>
+<div class="sizes" role="group" aria-label="Select a size">
+<button aria-pressed="true" data-size="50 ml">50 ml <small>Full size</small></button>
+<button aria-pressed="false" data-size="10 ml">10 ml <small>Travel spray</small></button>
+</div>
+<button class="cta" id="add">Add to bag <span>+</span></button>
+</section>
+<footer>
+<button id="motion" aria-label="Pause motion"><b></b> Motion</button>
+<div class="meter"><span id="num">01</span><div><i></i></div>03</div>
+<button id="next">Scroll ↓</button>
+</footer>
+</main>
+<div class="snap"></div><div class="snap"></div><div class="snap"></div>
+<dialog aria-labelledby="bagTitle">
+<div class="row"><h2 id="bagTitle">Your bag</h2><button id="close">Close ×</button></div>
+<div id="items"></div>
+<p>Concept store. For availability and pricing, contact SOBR. on Instagram.</p>
+<a class="cta" href="https://www.instagram.com/sobrlab/" target="_blank" rel="noopener">Contact SOBR. <span>↗</span></a>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#18050c">
+<title>Velvet — SOBR.</title>
+<link rel="preload" href="hero.jpg" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="motion.js"></script>
+</head>
+<body>
+<div class="film" aria-hidden="true">
+  <div class="camera"><img src="hero.jpg" alt=""></div>
+  <div class="light"></div>
+  <canvas></canvas>
+</div>
+<header>
+  <a href="../" aria-label="Return to SOBR. concepts"><img src="../logo.svg" alt="SOBR."></a>
+  <nav aria-label="Chapters"><a href="#notes">The scent</a><a href="#bottle">The bottle</a></nav>
+  <button id="sound" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Sound off</button>
+</header>
+<main>
+  <section id="opening" class="active">
+    <div class="copy">
+      <p class="eyebrow">Velvet &nbsp; / &nbsp; Eau de parfum</p>
+      <h1><span>Sense of Being</span><span><em>Remembered.</em></span></h1>
+      <a class="action" href="#notes">Discover Velvet <svg viewBox="0 0 24 24"><path d="M12 2v19m-7-7 7 7 7-7"/></svg></a>
+    </div>
+  </section>
+  <section id="notes">
+    <div class="copy">
+      <p class="eyebrow">The composition</p>
+      <h2>On the <em>skin.</em></h2>
+      <div class="accords">
+        <button aria-pressed="true">Opening</button><button aria-pressed="false">Heart</button><button aria-pressed="false">Base</button>
+      </div>
+      <div class="note" aria-live="polite">
+        <h3>Bergamot &amp; pink pepper</h3>
+        <p>A bright twist of citrus gives way to the soft heat of crushed peppercorns.</p>
+      </div>
+    </div>
+  </section>
+  <section id="bottle">
+    <div class="copy">
+      <p class="eyebrow">Eau de parfum</p>
+      <h2><em>Velvet.</em></h2>
+      <p class="description">Rose folded into warm amber, with a trace of sandalwood that stays on your collar.</p>
+      <a class="action" href="https://www.instagram.com/sobrlab/" target="_blank" rel="noopener">Enquire on Instagram <svg viewBox="0 0 24 24"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="count"><span id="number">01</span><div class="track"></div>03</div>
+  <a id="next" href="#notes"><span>The scent</span><svg viewBox="0 0 24 24"><path d="M12 2v19m-7-7 7 7 7-7"/></svg></a>
+</footer>
+</body>
+</html>

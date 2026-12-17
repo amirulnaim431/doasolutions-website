@@ -163,6 +163,17 @@ const projects = [
     preview: 'commerce',
     image: '/showcase/images/showcase-cards/fara-invitations.webp',
   },
+  {
+    index: '15',
+    name: 'SOBR.',
+    href: '/showcase/sobrlab/',
+    sector: 'Fragrance / Brand experience',
+    statement: 'Explore a perfume through two animated campaigns, from burgundy silk and amber to chrome and clear water.',
+    systems: ['Velvet', 'Prism', 'Scent notes', 'Discovery bag'],
+    tone: 'signal-rose',
+    preview: 'commerce',
+    image: '/showcase/sobrlab/velvet/hero.jpg',
+  },
 ].reverse();
 
 const reportPhases = ['Syncing inputs', 'Reconciling records', 'Building report', 'Report issued'];
